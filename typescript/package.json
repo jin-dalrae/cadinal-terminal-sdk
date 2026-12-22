@@ -1,0 +1,56 @@
+{
+  "name": "@cadinal/terminal-sdk",
+  "version": "0.1.0",
+  "description": "Official zero-dependency TypeScript SDK (ESM + CJS) for Cadinal Terminal (https://cadinal.win)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "cadinal",
+    "cadinal-terminal",
+    "ai-agents",
+    "mcp",
+    "sdk",
+    "agent-readiness"
+  ],
+  "homepage": "https://cadinal.win",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jin-dalrae/cadinal-terminal-sdk.git",
+    "directory": "typescript"
+  },
+  "scripts": {
+    "generate:types": "openapi-typescript https://cadinal.win/openapi.json -o src/generated/openapi.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.4.4",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
